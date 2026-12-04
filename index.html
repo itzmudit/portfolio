@@ -391,6 +391,8 @@ html.dream main,html.dream header,html.dream footer,html.dream .helper{opacity:.
 .skip{position:fixed;left:12px;top:-60px;z-index:200;padding:10px 14px;border-radius:8px;background:var(--accent);color:#111;font:700 13px var(--mono);text-decoration:none;transition:top .15s}
 .skip:focus{top:12px}
 .print-only{display:none}
+input::placeholder,textarea::placeholder{color:var(--dim);opacity:.75;font-style:italic}
+input:focus::placeholder,textarea:focus::placeholder{opacity:.45}
 .dlg dl.keys{grid-template-columns:auto 1fr;align-items:center}
 .dlg dl.keys kbd{display:inline-block;min-width:34px;text-align:center;padding:3px 8px;border:1px solid var(--line2);border-bottom-width:2px;border-radius:6px;font:600 13px var(--mono);color:var(--ink);background:#0b0e0f}
 @media print{
@@ -554,7 +556,7 @@ html.crt main{animation:flicker 4s infinite}
       <div class="win-bar"><span class="dots"><i></i><i></i><i></i></span><span class="title">mudit-sh — 100×30</span><span class="right">zsh-ish</span></div>
       <div class="term-body" id="termBody">
         <div id="termOut"></div>
-        <div class="prompt-line"><label class="ps" for="shellIn"><span>mudit@lab</span>:<b>~</b>$</label><input id="shellIn" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Shell command"></div>
+        <div class="prompt-line"><label class="ps" for="shellIn"><span>mudit@lab</span>:<b>~</b>$</label><input id="shellIn" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Shell command" placeholder="try: help"></div>
       </div>
       <div class="shell-hints" id="hints"></div>
     </div>
@@ -658,7 +660,7 @@ html.crt main{animation:flicker 4s infinite}
               <button class="btn sm" type="button" id="addR">+ add resistor</button>
               <button class="btn sm" type="button" id="shareC" title="Copy a link that opens this exact circuit"><span class="p">$</span> share circuit</button>
               <label class="f" for="srcNode">source + on node<select id="srcNode"></select></label>
-              <label class="f" for="srcV">voltage (V)<input id="srcV" type="text" inputmode="decimal" value="10"></label>
+              <label class="f" for="srcV">voltage (V)<input id="srcV" type="text" inputmode="decimal" value="10" placeholder="e.g. 12"></label>
             </div>
             <p class="lab-note">Type values like <b>100</b>, <b>4.7k</b> or <b>1M</b>. Two resistors on the same pair of nodes are treated as parallel. Up to 10 nodes and 20 resistors, the same limits as the C version.</p>
             <svg id="graph" viewBox="0 0 520 330" role="img" aria-label="Circuit graph with node voltages and current directions"></svg>
@@ -769,10 +771,10 @@ html.crt main{animation:flicker 4s infinite}
         </div>
       </div>
       <form class="win" id="msgForm" novalidate>
-        <label class="f" for="fn">Your name<input id="fn" type="text" autocomplete="name"></label>
-        <label class="f" for="fe">Your email<input id="fe" type="email" autocomplete="email"></label>
+        <label class="f" for="fn">Your name<input id="fn" type="text" autocomplete="name" placeholder="e.g. John Doe"></label>
+        <label class="f" for="fe">Your email<input id="fe" type="email" autocomplete="email" placeholder="e.g. john.doe@example.com"></label>
         <label class="f" for="fs">Topic<select id="fs"><option>Project or collaboration</option><option>An idea</option><option>A question about my work</option><option>Just saying hello</option></select></label>
-        <label class="f" for="fm">Message<textarea id="fm"></textarea></label>
+        <label class="f" for="fm">Message<textarea id="fm" placeholder="e.g. Hi Mudit, I tried MiniSPICE on your site and had a question about how it handles…"></textarea></label>
         <button class="btn primary" type="submit"><span class="p">$</span> send via email</button>
         <div class="form-out" id="formOut" aria-live="polite">Opens your email app with the message ready to send. Nothing is stored on this site.</div>
       </form>
@@ -1289,7 +1291,7 @@ function renderRows(){
     <td>R${i+1}</td>
     <td><select data-i="${i}" data-k="0" aria-label="R${i+1} from node">${nodeOpts(r[0],0)}</select></td>
     <td><select data-i="${i}" data-k="1" aria-label="R${i+1} to node">${nodeOpts(r[1],0)}</select></td>
-    <td><input data-i="${i}" data-k="2" type="text" value="${esc(r[2])}" aria-label="R${i+1} resistance"></td>
+    <td><input data-i="${i}" data-k="2" type="text" value="${esc(r[2])}" placeholder="e.g. 4.7k" aria-label="R${i+1} resistance"></td>
     <td><button class="rm" type="button" data-rm="${i}" aria-label="Remove R${i+1}">×</button></td></tr>`).join("");
   $("srcNode").innerHTML = nodeOpts(circ.node,1);
   $("srcV").value = circ.v;
