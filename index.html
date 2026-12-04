@@ -285,6 +285,7 @@ dialog::backdrop{background:rgba(0,0,0,.72);backdrop-filter:blur(4px)}
 @media (max-width:920px){.split{grid-template-columns:1fr}}
 label.f{display:grid;gap:5px;font:500 11px var(--mono);color:var(--muted)}
 select,input[type="number"],input[type="text"],input[type="email"],textarea{font:500 14px var(--mono);color:var(--ink);background:#080a0b;border:1px solid var(--line2);border-radius:7px;padding:8px 10px;width:100%}
+select{-webkit-appearance:none;appearance:none;padding-right:38px;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%238a949a' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;background-size:12px 8px}
 select:focus,input:focus,textarea:focus{border-color:var(--accent);outline:none;box-shadow:0 0 0 3px rgba(255,181,71,.15)}
 input.bad{border-color:var(--bad);box-shadow:0 0 0 2px rgba(239,122,100,.25)}
 textarea{font-family:var(--body);min-height:110px;resize:vertical}
@@ -293,6 +294,7 @@ textarea{font-family:var(--body);min-height:110px;resize:vertical}
 .rtable td{padding:4px 6px;vertical-align:middle}
 .rtable td:first-child{color:var(--accent);font-weight:700;width:38px}
 .rtable select,.rtable input{padding:6px 8px;font-size:13px}
+.rtable select{padding-right:28px;background-position:right 9px center}
 .rm{width:30px;height:30px;border-radius:6px;border:1px solid var(--line2);background:transparent;color:var(--muted);cursor:pointer;font:inherit}
 .rm:hover{color:var(--bad);border-color:var(--bad)}
 .ctl-row{display:flex;gap:10px;flex-wrap:wrap;align-items:end}
@@ -391,7 +393,7 @@ html.dream main,html.dream header,html.dream footer,html.dream .helper{opacity:.
 .skip{position:fixed;left:12px;top:-60px;z-index:200;padding:10px 14px;border-radius:8px;background:var(--accent);color:#111;font:700 13px var(--mono);text-decoration:none;transition:top .15s}
 .skip:focus{top:12px}
 .print-only{display:none}
-input::placeholder,textarea::placeholder{color:var(--dim);opacity:.75;font-style:italic}
+input::placeholder,textarea::placeholder{color:var(--dim);opacity:.75}
 input:focus::placeholder,textarea:focus::placeholder{opacity:.45}
 .dlg dl.keys{grid-template-columns:auto 1fr;align-items:center}
 .dlg dl.keys kbd{display:inline-block;min-width:34px;text-align:center;padding:3px 8px;border:1px solid var(--line2);border-bottom-width:2px;border-radius:6px;font:600 13px var(--mono);color:var(--ink);background:#0b0e0f}
@@ -660,7 +662,7 @@ html.crt main{animation:flicker 4s infinite}
               <button class="btn sm" type="button" id="addR">+ add resistor</button>
               <button class="btn sm" type="button" id="shareC" title="Copy a link that opens this exact circuit"><span class="p">$</span> share circuit</button>
               <label class="f" for="srcNode">source + on node<select id="srcNode"></select></label>
-              <label class="f" for="srcV">voltage (V)<input id="srcV" type="text" inputmode="decimal" value="10" placeholder="e.g. 12"></label>
+              <label class="f" for="srcV">voltage (V)<input id="srcV" type="text" inputmode="decimal" value="10" placeholder="12"></label>
             </div>
             <p class="lab-note">Type values like <b>100</b>, <b>4.7k</b> or <b>1M</b>. Two resistors on the same pair of nodes are treated as parallel. Up to 10 nodes and 20 resistors, the same limits as the C version.</p>
             <svg id="graph" viewBox="0 0 520 330" role="img" aria-label="Circuit graph with node voltages and current directions"></svg>
@@ -771,10 +773,10 @@ html.crt main{animation:flicker 4s infinite}
         </div>
       </div>
       <form class="win" id="msgForm" novalidate>
-        <label class="f" for="fn">Your name<input id="fn" type="text" autocomplete="name" placeholder="e.g. John Doe"></label>
-        <label class="f" for="fe">Your email<input id="fe" type="email" autocomplete="email" placeholder="e.g. john.doe@example.com"></label>
+        <label class="f" for="fn">Your name<input id="fn" type="text" autocomplete="name" placeholder="John Doe"></label>
+        <label class="f" for="fe">Your email<input id="fe" type="email" autocomplete="email" placeholder="john.doe@example.com"></label>
         <label class="f" for="fs">Topic<select id="fs"><option>Project or collaboration</option><option>An idea</option><option>A question about my work</option><option>Just saying hello</option></select></label>
-        <label class="f" for="fm">Message<textarea id="fm" placeholder="e.g. Hi Mudit, I tried MiniSPICE on your site and had a question about how it handles…"></textarea></label>
+        <label class="f" for="fm">Message<textarea id="fm" placeholder="Hi Mudit, I came across your site and wanted to say hello…"></textarea></label>
         <button class="btn primary" type="submit"><span class="p">$</span> send via email</button>
         <div class="form-out" id="formOut" aria-live="polite">Opens your email app with the message ready to send. Nothing is stored on this site.</div>
       </form>
@@ -1291,7 +1293,7 @@ function renderRows(){
     <td>R${i+1}</td>
     <td><select data-i="${i}" data-k="0" aria-label="R${i+1} from node">${nodeOpts(r[0],0)}</select></td>
     <td><select data-i="${i}" data-k="1" aria-label="R${i+1} to node">${nodeOpts(r[1],0)}</select></td>
-    <td><input data-i="${i}" data-k="2" type="text" value="${esc(r[2])}" placeholder="e.g. 4.7k" aria-label="R${i+1} resistance"></td>
+    <td><input data-i="${i}" data-k="2" type="text" value="${esc(r[2])}" placeholder="4.7k" aria-label="R${i+1} resistance"></td>
     <td><button class="rm" type="button" data-rm="${i}" aria-label="Remove R${i+1}">×</button></td></tr>`).join("");
   $("srcNode").innerHTML = nodeOpts(circ.node,1);
   $("srcV").value = circ.v;
